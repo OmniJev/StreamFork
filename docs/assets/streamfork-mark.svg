@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="StreamFork" viewBox="0 0 192 192">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#104bc9"/><stop offset=".6" stop-color="#146fed"/><stop offset="1" stop-color="#0ba4e8"/>
+    </linearGradient>
+    <linearGradient id="sea" x2="1" y2=".7">
+      <stop stop-color="#153e9c"/><stop offset=".4" stop-color="#2260e1"/><stop offset="1" stop-color="#00ac9b"/>
+    </linearGradient>
+  </defs>
+  <rect width="192" height="192" rx="48" fill="#f1f8ff"/>
+  <g fill="none" stroke-width="20" stroke-linecap="round" transform="translate(28 35)">
+    <path stroke="url(#sea)" d="M8 61 H38 C75 61 64 104 100 104 H128"/>
+    <path stroke="url(#sky)" d="M8 61 H38 C75 61 64 18 100 18 H128"/>
+    <path stroke="#125fe0" d="M82 61 H128"/>
+  </g>
+</svg>

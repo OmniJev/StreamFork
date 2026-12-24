@@ -1,0 +1,206 @@
+StreamFork third-party notices
+
+StreamFork Research Team · Research software snapshot 0.2.0
+
+The StreamFork source code is licensed under the Apache License 2.0 (LICENSE). The
+paper, figures, video footage, datasets and third-party models are outside the
+scope of this code license. See the credits and terms below before redistributing
+those materials.
+
+Flide and AV-Fork Attention
+
+Bobo Li, Jiajia Song, Hao Fei, Wynne Hsu and Mong Li Lee (2026).
+Flide: Accelerating Decision Inference with Exact State Forking.
+https://arxiv.org/abs/2610.42148
+https://github.com/OmniJev/Flide
+
+StreamFork's AV-Fork Attention builds on Flide's method for scoring independent
+queries over a shared prefix. StreamFork updates a bounded audio and video cache
+as the stream advances. Each query token can attend only to the current cache
+snapshot and to its own branch up to that token. After scoring, StreamFork
+discards the branch's private keys and values. The controller retains each
+request's evidence across updates. See docs/engine.md and
+src/streamfork/engine_v3/av_fork_attn.py.
+
+StreamFork runs without installing Flide or calling a Flide service. No Flide
+package is bundled. Flide's own code is licensed under Apache-2.0. Its 0.2.5
+and 0.2.6 distributions also include third-party code and declare the combined
+license expression Apache-2.0 AND MIT AND BSD-3-Clause. That expression applies
+to those Flide distributions.
+https://pypi.org/project/flide/0.2.5/
+https://pypi.org/project/flide/0.2.6/
+https://github.com/OmniJev/Flide/blob/main/THIRD_PARTY_NOTICES
+
+External software
+
+The offline demo and score verification use the Python standard library.
+StreamFork declares no mandatory third-party Python packages. See pyproject.toml
+for version ranges and the media, model and dev extras. The software below is
+installed separately. The licenses identify the upstream projects. Binary
+packages may include additional libraries and notices. Check the exact build
+before redistributing it.
+
+- Python 3.10+ — PSF-2.0 and the notices in https://docs.python.org/3/license.html
+- PyAV (av) — BSD-3-Clause. https://pypi.org/project/av/
+- NumPy core — BSD-3-Clause. https://github.com/numpy/numpy/blob/main/LICENSE.txt
+  NumPy 2.5.5 also lists 0BSD, MIT, Zlib and CC0-1.0 in its package metadata.
+  https://pypi.org/project/numpy/2.5.5/
+- SciPy core — BSD-3-Clause. https://github.com/scipy/scipy/blob/main/LICENSE.txt
+  Check the wheel's notices for bundled BLAS, LAPACK and compiler runtimes.
+- Pillow — release metadata lists HPND for 10.4.0 and MIT-CMU for 13.0.0.
+  https://pypi.org/project/pillow/10.4.0/
+  https://pypi.org/project/pillow/13.0.0/
+- PyTorch (torch) — BSD-3-Clause.
+  https://github.com/pytorch/pytorch/blob/main/LICENSE
+- torchvision — BSD-3-Clause.
+  https://github.com/pytorch/vision/blob/v0.23.0/LICENSE
+- Transformers 4.57.6 — Apache-2.0. https://pypi.org/project/transformers/4.57.6/
+- safetensors — Apache-2.0. https://pypi.org/project/safetensors/
+- Accelerate — Apache-2.0. https://pypi.org/project/accelerate/
+
+Optional integrations
+
+- Triton — MIT. Used by the GPU kernels. https://github.com/triton-lang/triton
+- NVIDIA CUDA — NVIDIA's CUDA Toolkit EULA and applicable component licenses.
+  https://docs.nvidia.com/cuda/eula/index.html
+- OneStreamer SDK — Apache-2.0 for the project's own code. The optional
+  hierarchical memory renderer in src/streamfork/history.py imports
+  onestreamer.memory. See the upstream notices for third-party components.
+  https://github.com/MCG-NJU/OneStreamer/blob/main/NOTICE
+- FFmpeg — LGPL-2.1-or-later by default. PyAV uses FFmpeg libraries and the
+  animation scripts call an external FFmpeg executable. Build options and
+  codecs can change the applicable terms, including enabling the GPL.
+  https://ffmpeg.org/legal.html
+- x264 (libx264) — GPL-2.0-or-later for the open-source encoder used by the
+  optional MP4 export. A separate commercial license is available upstream.
+  https://www.videolan.org/developers/x264.html
+
+External models
+
+The following upstream model cards list Apache-2.0. Check the exact revision
+and any separately obtained adapters or custom code before redistribution.
+StreamFork includes no pretrained weights, research adapters, vendor SDKs,
+training corpora or benchmark datasets.
+
+- Qwen3-VL-4B-Instruct — https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct
+- Qwen3-VL-8B-Instruct — https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct
+- Qwen3-Omni-30B-A3B-Instruct (Thinker) —
+  https://huggingface.co/Qwen/Qwen3-Omni-30B-A3B-Instruct
+- OneStreamer-4B — https://huggingface.co/MCG-NJU/OneStreamer-4B
+- Qwen3-235B-A22B (evaluation judge) — https://huggingface.co/Qwen/Qwen3-235B-A22B
+
+Build, test and rendering tools
+
+- Hatchling — MIT. https://pypi.org/project/hatchling/
+- build — MIT. https://pypi.org/project/build/
+- Ruff — MIT. https://pypi.org/project/ruff/
+- actions/checkout v4 — MIT.
+  https://github.com/actions/checkout/blob/v4/LICENSE
+- actions/setup-python v5 — MIT.
+  https://github.com/actions/setup-python/blob/v5/LICENSE
+- Node.js — MIT for the core, with additional bundled component notices.
+  https://github.com/nodejs/node/blob/main/LICENSE
+- playwright-core 1.51.1 — Apache-2.0.
+  https://github.com/microsoft/playwright/blob/v1.51.1/LICENSE
+- Chromium core — BSD-3-Clause. See chrome://credits for the installed
+  browser's third-party notices.
+  https://chromium.googlesource.com/chromium/src/+/main/LICENSE
+
+Fonts
+
+The rendering scripts use the following locally installed fonts. StreamFork
+does not distribute the font files. See docs/media-guide.md for the setup.
+
+- TeX Gyre Termes and TeX Gyre Pagella by the GUST e-foundry — GUST Font
+  License (GFL). The two README replays use Termes. The seven-request
+  replays in docs/triggers.md use Pagella.
+  https://www.gust.org.pl/projects/e-foundry/tex-gyre
+- Plus Jakarta Sans, DM Sans and IBM Plex Mono via Fontsource — SIL Open
+  Font License 1.1 (OFL-1.1).
+  https://fontsource.org/fonts/plus-jakarta-sans
+  https://fontsource.org/fonts/dm-sans
+  https://fontsource.org/fonts/ibm-plex-mono
+- DejaVu Sans and DejaVu Sans Mono — Bitstream Vera license, public-domain
+  DejaVu changes and separate Arev terms for applicable glyphs.
+  https://dejavu-fonts.github.io/License.html
+
+README artwork
+
+The StreamFork wordmark and its animation are original project artwork. The
+diagrams describe StreamFork's architecture and results. The README language
+switcher and badge layout follow the Flide README credited above.
+
+The local badges follow the flat-square style of Shields.io. The upstream
+Shields code is available under MIT OR Apache-2.0. StreamFork bundles no
+Shields service code.
+https://shields.io/badges/static-badge
+https://github.com/badges/shields/blob/master/package.json
+
+Eight badge icons come from Simple Icons (https://simpleicons.org/). They
+depict arXiv, PyPI, Google Chrome (website), Material for MkDocs (docs),
+NVIDIA (CUDA), Python, PyTorch and Hugging Face (Transformers). The unlinked
+arXiv, PyPI and website badges are placeholders. Simple Icons releases its
+collection under CC0-1.0. Check each mark's license and its owner's brand
+guidelines separately. The collection's license does not grant trademark rights.
+https://github.com/simple-icons/simple-icons/blob/develop/DISCLAIMER.md
+
+Media and evaluation
+
+The offline player (docs/index.html) uses two short generated replies and numeric
+model outputs from a GoodtoKnow video
+(https://www.youtube.com/watch?v=jGM8EImhpXg). The player includes no frames or
+audio samples. The illustrated replay uses drawn graphics and the same saved
+outputs.
+
+Four recorded examples (docs/decisions.md) include selected outputs for the
+GoodtoKnow run, ViSpeak, OmniMMI-PA 050 and OVO-Bench 1870. The original research
+logs, source videos and model weights are separate. Check the applicable dataset
+terms and rights to each clip independently of the benchmark software license.
+
+The full README includes the strawberry smoothie clip from OmniMMI and the fried
+egg video from GoodtoKnow. The seven-request replays (docs/triggers.md) show
+silent excerpts and stills from the following source clips. They are included for
+internal review. Clear the original footage separately before any public release.
+
+| Scene | Collection | Source identifier |
+| --- | --- | --- |
+| Autonomous delivery | ProactiveVideoQA, WEB | 240RLfDI724.18 |
+| Strawberry smoothie | OmniMMI | GGP7GWMFwDI |
+| Basketball skills challenge | OmniMMI | 25LGXb5lOQM |
+| Making milk tea | Perception Test via OVO-Bench | video_6713 |
+| Fire extinguisher drill | OmniMMI | 6P994ZVoAUA |
+
+The gallery (docs/decisions.md) in the review copy uses footage from the same
+GoodtoKnow video and the ViSpeak interruption example, six input frames from
+OmniMMI-PA 050 and 24 frames from the OVO-Bench paper dice tutorial. The supplied
+videos and stills retain their embedded credits. Keep these examples for internal
+review until their use has been cleared with the relevant rights holders. The
+illustrated package keeps the numerical records and excludes the gallery footage
+and posters.
+
+The review copy also contains a silent excerpt
+(docs/assets/parallel-inference.gif) and a still
+(docs/assets/parallel-inference.png) from the GoodtoKnow video with an overlay of
+the recorded signals. Attribution alone does not establish permission to
+redistribute these frames. Confirm permission before sharing the real-video
+assets. The lightweight distribution omits them.
+
+The full README teaser (Figure 1) uses cropped frames and a plotted audio
+waveform from Caminandes 3: Llamigos
+(https://video.blender.org/videos/watch/23f3ef79-15dc-44c5-aa45-cf92e78a4509), a
+Blender Institute film directed by Pablo Vazquez. © Blender Foundation, CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/). The additional clips are credited
+individually (docs/assets/pexels.csv) under the Pexels terms
+(https://www.pexels.com/license/). The lightweight package omits the teaser and
+the Pexels credit list. This attribution covers the specified material only.
+Review the separate sources of the report's other figures before external
+distribution.
+
+The evaluation bundle (docs/evaluation.md) contains aggregate statistics and
+anonymized matching information. Neither use of this software nor inclusion of
+examples implies endorsement by any third party.
+
+When sharing new runs, remove local paths, user prompts, example identifiers,
+generated text and credentials from exported records, and check the terms for the
+inputs. Training checkpoint metadata can contain absolute paths. See availability
+(docs/availability.md) and the media guide (docs/media-guide.md).
